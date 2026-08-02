@@ -4,6 +4,45 @@ After each build session, Claude adds an entry here. Most recent at the top.
 
 ---
 
+## 2026-06-11 — Launch kit (Phase 3 of the publish pipeline)
+
+### Built
+- **`aggregator/launch.py`** — `python -m aggregator.launch <slug>`. Loads a project's `project-overview.yaml`, runs a pre-publish safety gate (visibility must be `public`, a public link must exist, key fields present — default-hidden means nothing publishes by accident), generates a ready-to-paste **LinkedIn post draft** from the metadata (hook from the strongest lesson, capabilities as bullets, public link, hashtags), and prints a launch checklist. `--out DIR` saves the draft.
+- **`tests/test_launch.py`** — 8 tests (pure load/check/draft/checklist). Green; existing smoke test still green. ruff clean.
+- First consumer: **honest-backtest** (`~/claude/honest-backtest`, new public-ready repo) — produced a strong on-brand draft live.
+
+### Notes / deferred
+- Aggregator is still a v0.1.0 stub and the `growth` site/repo doesn't exist yet, so the "regenerate + deploy" step is a checklist line, not yet automated. LinkedIn *auto-posting* (vs draft) deferred (OAuth-heavy); draft-gen is 90% of the value.
+- Run launch tests with `-o addopts=""` until `pytest-cov` is installed in the env.
+
+### Decisions needed
+- When to build the `growth` repo + `growth.jersgcodes.com` (the bigger Phase 2 build).
+- Whether to add `honest-backtest` to `projects.yaml` (Tier 1/2) — do it once the GitHub repo is actually pushed.
+
+---
+
+## 2026-05-24 — Talk recoupled + motion brief + kitchen-assistant portfolio stub
+
+### Built
+- `TASKS.md` Phase 7 updated: kitchen-assistant RECOUPLED as talk demo (Task 37 locked); talk title, abstract, and demo framing locked. Previous decoupled status reversed.
+- `docs/projects/kitchen-assistant-vision.md` — portfolio stub pointing to `~/claude/kitchen-assistant/` for the aggregator; includes status snapshot and per-file index.
+- `docs/motion/growth-explainer.md` — full motion brief for the growth.jersgcodes.com landing explainer. 4 surfaces (hero loop, 60-75s explainer, 2 social shorts), master-then-derive strategy, Framer Motion hero in-repo + Descript for linear, draft script + storyboard, $60/mo budget, checklist, open questions.
+- `TASKS.md` Task 39 added: motion brief (brief DONE; production PENDING).
+
+### Test on your device
+- [ ] Read `docs/motion/growth-explainer.md` — confirm script and storyboard direction before committing production time
+- [ ] Verify kitchen-assistant status in Task 37 matches your current build velocity intent
+- [ ] Check open questions in motion brief (screenshots vs abstract shapes for tiles; VO recording style)
+
+### Deploy / setup steps
+- None required
+
+### Decisions needed
+- Motion production timing: when does the landing-hero loop move from "brief done" to "build started"? Depends on growth site launch timeline.
+- Talk demo: kitchen-assistant is locked as the demo. Confirm what minimum module set is needed for a credible June 2026 live demo.
+
+---
+
 ## 2026-05-13 — Talk-prep deliverables tasked + session conversation stored
 
 ### Built

@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://labs.local/schema/achievement.schema.json",
+  "title": "Work Achievement Entry",
+  "description": "Frontmatter schema for a single achievement entry in labs/achievements/. Captures bonus/performance evidence AND the AI-fluency/skills angle so a sanitized version can be derived to growth.",
+  "type": "object",
+  "required": ["title", "date", "category", "skills", "impact", "visibility"],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short, outcome-oriented title. Internal phrasing OK (sanitized on derive)."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO date the work landed (YYYY-MM-DD)."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["delivery", "leadership", "innovation", "process-improvement", "capability-building", "stakeholder", "cost-saving", "risk-reduction"],
+      "description": "Primary achievement category (maps to common appraisal rubrics)."
+    },
+    "skills": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 1,
+      "description": "Skills demonstrated/grown, e.g. 'prompt engineering', 'data pipeline design', 'stakeholder comms', 'MCP server build'."
+    },
+    "ai_role": {
+      "type": "string",
+      "description": "How AI was used and where the human judgement was — the AI-fluency angle. Empty if none."
+    },
+    "workflow_stages": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["define", "delegate", "direct", "discern", "document"]},
+      "description": "content-core 5-stage axis: which stages this work exercised."
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["save-time", "improve-quality", "enable-new-capability", "reduce-risk"]},
+      "description": "content-core secondary outcome axis."
+    },
+    "impact": {
+      "type": "object",
+      "description": "Concrete impact. Metrics here are RAW/internal — sanitized or generalized on derive.",
+      "required": ["summary"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {"type": "string", "description": "One-line plain impact statement."},
+        "metrics": {"type": "array", "items": {"type": "string"}, "description": "Raw figures (e.g. 'cut report time 6h→20min'). Internal only."},
+        "scope": {"type": "string", "description": "Team/division/org scope. Internal only."}
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label"],
+        "additionalProperties": false,
+        "properties": {
+          "label": {"type": "string"},
+          "ref": {"type": "string", "description": "Path/link. NEVER include in derived output unless explicitly public."},
+          "sensitive": {"type": "boolean", "default": true}
+        }
+      },
+      "description": "Evidence: docs, PRs, screenshots, links. Treated sensitive by default."
+    },
+    "visibility": {
+      "type": "string",
+      "enum": ["private", "sharable-sanitized"],
+      "description": "private = never leaves labs. sharable-sanitized = eligible for a derived growth entry after redaction."
+    },
+    "bonus_relevant": {
+      "type": "boolean",
+      "default": false,
+      "description": "Flag for appraisal/bonus review roundups."
+    },
+    "growth_themes": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Cross-cutting growth narrative themes this supports on the public growth surface."
+    }
+  }
+}

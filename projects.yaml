@@ -20,6 +20,10 @@ projects:
 
   # ===== Tier 1 — full pages on growth =====
   # Require hand-written lens content at content/projects/<slug>/lenses/
+  - slug: honest-backtest
+    tier: 1
+    ordering_hint: 1
+    notes: "Public flagship / consulting lead-magnet (github.com/jersgcodes/honest-backtest). Lens content written (corporate/builder/deep). Ready for growth-site render once that's built."
   - slug: erp-mapper
     tier: 1
   - slug: smebot

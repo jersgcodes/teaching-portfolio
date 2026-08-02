@@ -18,6 +18,11 @@ See `CLAUDE.md` for locked architecture and `docs/adr/` for the WHY behind major
 - Description: Migration plan for renaming `teaching-portfolio/` -> `content-core/` and creating sibling `growth/` and `labs/` repos.
 - Files: `docs/restructure-plan.md`
 
+### Task 2b — Launch kit (publish-pipeline Phase 3)
+- Status: DONE (2026-06-11)
+- Description: `aggregator/launch.py` (`python -m aggregator.launch <slug>`) — pre-publish safety gate (visibility must be public + a public link; default-hidden = no accidental publish) + ready-to-paste LinkedIn post draft from `project-overview.yaml` + launch checklist. 8 tests in `tests/test_launch.py`. First consumer: `honest-backtest`.
+- Deferred: aggregator regen + growth-site deploy (aggregator still a v0.1.0 stub; `growth` repo/site not built); LinkedIn auto-posting (OAuth — draft-gen first).
+
 ### Task 3 — Schema design (content-core/schema/v1/)
 - Status: DONE (2026-05-07)
 - Description: JSON Schema for project, lesson, concept, pattern with attribution and lens fields.
@@ -332,19 +337,24 @@ Full roadmap: `docs/learning-roadmap.md`
 
 ## Phase 7 — Talk-prep deliverables
 
-### Task 32 — Cold-vs-context prompt comparison demo
-- Status: PENDING
-- Priority: High (talk-relevant)
-- Description: Reproducible demo showing same prompt → cold Claude (no workspace context) vs full-context Claude. Captures the "harness is the leverage" lesson visually. Useful for the 15-min talk + as standalone content.
-- Components: (1) Setup recipe — terminal commands + prompts to run, (2) 2-3 captured side-by-side transcripts, (3) Talk slide / handout showing the strongest comparison
-- Output: `docs/demos/cold-vs-context-comparison.md` (setup recipe + transcripts) + slide-ready summary
-- Estimated effort: 1 evening to capture; ongoing to refine
+> **Status update 2026-05-19:** kitchen-assistant project has been DECOUPLED from the talk demo. Kitchen-assistant is now a personal build with no talk deadline (see `~/claude/kitchen-assistant/`). The talk demo question is now OPEN — what to demo in the June 2026 talk needs a separate decision.
+>
+> **Talk fundamentals still locked:** Date: June 2026. Working title (revisable): *"From chat to build: what 2 days in my kitchen taught me about AI fluency"* — title may shift since kitchen-assistant won't be the demo. Topic + 95-word abstract drafted in chat (see session capture). Topic submission due to organiser next week.
+>
+> **Open: the talk demo.** Original plan was kitchen-assistant Module A + voice flow. Now decoupled. Need to decide between: (a) different fun-but-substantive build, (b) pivot to a more analytical / non-demo format, (c) use kitchen-assistant later if its timeline catches up. Surface this in next session.
 
-### Task 33 — Pattern: build-vs-buy for SMEs in the vibe-coding era
+### Task 32 — Cold-vs-context prompt comparison demo
+- Status: PENDING (deferred — not needed for talk)
+- Priority: Low — talk's chat-failure opening absorbs the teaching purpose
+- Description: Originally scoped as standalone demo for the talk. The June talk now opens with a screen-record of Claude chat actually failing across the 2-day kitchen experiment, which captures the "harness is the leverage" lesson more authentically. This task remains valuable as a standalone LinkedIn / pattern-doc content piece — capturing it cleanly for future content.
+- Output: `docs/demos/cold-vs-context-comparison.md` + slide-ready summary
+- Estimated effort: 1 evening (deferred until post-talk)
+
+### Task 33 — Pattern: compose-surfaces (when to build vs use chat / Project / vendor)
 - Status: PENDING
-- Priority: Medium
-- Description: Publishable pattern doc capturing the build-vs-buy decision matrix for SME owners now that vibe coding has lowered the build bar. Includes the 10-factor decision table, what vendors still offer, and the honest pitch ("build parts unique to your business; buy where vendors do it better").
-- Output: `content/patterns/build-vs-buy-for-smes.md`
+- Priority: Medium-High (talk-supporting + standalone publishable)
+- Description: Pattern doc sharpening the build-vs-buy framing for the AI-fluency era. Original scope was build-vs-buy for SMEs (vendor decision). Revised scope adds the AI-surface choice: when does a coded build genuinely earn its keep vs using Claude chat / a Project / a Custom GPT / a vendor product? Includes the decision matrix, the "compose surfaces; build the slice no one else builds" frame from the kitchen-assistant architecture, the differentiator table (chat / Project / Excel / build), and worked examples (kitchen-assistant + 2-3 officer work parallels).
+- Output: `content/patterns/compose-surfaces-and-build-the-slice.md`
 - Estimated effort: 1 weekend
 
 ### Task 34 — Talk artifact: the "5 questions before you build an agent" handout
@@ -353,6 +363,59 @@ Full roadmap: `docs/learning-roadmap.md`
 - Description: One-page handout SMEs can self-screen with before commissioning / building an AI agent. The 5 questions from the talk-prep conversation: (1) What ONE task am I trying to remove? (2) What does it cost today? (3) Could a generic AI tool do this? (4) What's the failure cost? (5) Who maintains it in 3 months?
 - Output: `content/handouts/5-questions-before-ai-agent.md` (plus formatted PDF for talk leave-behind)
 - Estimated effort: 1 evening
+
+### Task 35 — Kitchen-assistant placeholder bootstrap
+- Status: DONE 2026-05-19
+- Description: Bootstrapped `~/claude/kitchen-assistant/` with README, CLAUDE.md, VISION.md, TASKS.md, USER_ACTIONS.md, project-overview.yaml, .gitignore, docs/discussions-2026-05.md. Architecture LOCKED at Pipecat unified voice agent + Claude tool use + Module A synthesis + SQLite + FastAPI backend, cheap-MVP defaults. Build NOT started — coming back to it later.
+- Output: `~/claude/kitchen-assistant/` placeholder complete
+
+### Task 36 — Kitchen-assistant build (decoupled from talk)
+- Status: DEFERRED (no talk timeline; coming back to it later)
+- Description: Kitchen-assistant has its own task backlog at `~/claude/kitchen-assistant/TASKS.md`. Phase 1 = Module A synthesis pipeline + Pipecat voice agent + SQLite state + FastAPI backend + deploy. Approximately 2-3 weekends when started. NO LONGER gates the June talk — the build proceeds on personal-use timeline.
+- Tracked at: `~/claude/kitchen-assistant/TASKS.md`
+
+### Task 37 — Talk demo: kitchen-assistant (RECOUPLED 2026-05-20)
+- Status: LOCKED 2026-05-20 — kitchen-assistant is the talk demo
+- **Framing:** "Building in weekends" — the BUILD VELOCITY is the demo. Show how fast one person can ship capable personal AI. Subtle advocacy: audience pushes for similar in their org.
+- **Approach:** Build as far as possible in time available (~3-4 weekends). Stock-take ~1-2 weeks before talk to frame "what's built vs what's roadmap."
+- **Title:** *Building in weekends: what one person can ship for personal AI*
+- **Topic:** AI for personal use — what's possible in weekends
+- **Abstract (~95 words):** *"Over a few weekends I'm building a hands-free voice cooking assistant — a personal AI tool that walks me through cooking, remembers state across sessions, and synthesises elevated recipes from public sources. The interesting part isn't the tool. It's how fast one person can now ship something this capable. This sharing walks through what's built, what's coming, and what it shows about where AI is for personal use today. Mostly demos, some stories, no code lectures. You'll leave with a clearer sense of what your team could ship with the same approach."*
+- **Demo at the talk:** Show working modules (Module A R&D synthesis at minimum; voice + state if built) + roadmap for the rest. Stock-take closer to talk decides the split.
+- **Project location:** `~/claude/kitchen-assistant/` (skeleton already bootstrapped 2026-05-19)
+- **My 5 Mums** remains decoupled (personal-use future build; not the talk demo). Placeholder at `~/claude/my-5-mums/` preserved.
+
+### Task 37-historical — Earlier design work (preserved as reference)
+- **My 5 Mums design (LOCKED but DEFERRED, personal-use only):** 3-stage workflow (Project for Think+Draft + Multi-format Publish; custom build for parallel-mums critique). 5 mum personas (Practical / Worrier / Status / Ambitious / Realist). Multi-profile system. ~14-19h build when revisited. Full design archive at `~/claude/my-5-mums/docs/discussions-2026-05.md`. Decoupled from talk because Stage B can't accept work content (personal API governance).
+- **kitchen-assistant design (LOCKED but DEFERRED):** Pipecat unified voice agent + Claude tool use + Module A R&D synthesis. Hands-free is north star. ~25-32h build when revisited. Full design archive at `~/claude/kitchen-assistant/docs/discussions-2026-05.md`. Decoupled from talk after long architecture exploration; reframed as personal future build.
+
+### Task 38 — Talk recording + slide deck + handout polish
+- Status: PENDING (week before talk)
+- Priority: High (the talk itself)
+- Description: Record demo content (per Task 37 outcome) + build 15-min slide deck around the talk arc + polish R&D-moves handout (Task 38b). Rehearse.
+- Output: `~/claude/teaching-portfolio/content/talks/2026-06-ai-fluency/` containing slides, recording, handout, speaker notes
+- Estimated effort: 1 weekend
+
+### Task 38b — Handout: "5 R&D moves to try at work this month"
+- Status: PENDING
+- Priority: Medium (talk leave-behind)
+- Description: One-page handout listing 5 officer-applicable R&D-pattern moves (policy framing R&D, programme design R&D, stakeholder objection R&D, comms framing R&D, brief structure R&D). Each move: input shape, output shape, suggested first try. Companion to or replacement for Task 34's 5-questions handout — discuss with organiser which fits better as the leave-behind.
+- Output: `content/handouts/5-rd-moves-to-try.md` + PDF
+- Estimated effort: 1 evening
+
+### Task 39 — Motion brief: growth.jersgcodes.com explainer
+- Status: PENDING (brief complete; production not started)
+- Priority: Low (post-v1 launch)
+- Description: Motion brief drafted at `docs/motion/growth-explainer.md`. Covers 4 surfaces (landing hero loop, 60-75s full explainer, 2 social shorts), master-then-derive strategy, toolchain (Figma + Framer Motion hero in-repo; Descript for linear explainer), draft script + storyboard, budget (~$60/mo tooling, ~18h work), performance/accessibility/brand checklist, and open questions. Next step: sharpen script + storyboard the ch3_concept beat first.
+- Output: `docs/motion/growth-explainer.md` (brief done); production outputs in `content/motion/`
+- Done when: landing-hero Framer Motion loop ships in `components/HeroLoop.tsx` and passes perf/a11y checklist
+
+### Task 40 — Pattern (future-public): "Don't sell the wire" — MCP commercialisation
+- Status: PENDING (personal draft done; public version not started)
+- Priority: Low (only if/when commercialisation thinking becomes shareable)
+- Description: Personal strategic notes captured at `docs/strategy/dont-sell-the-wire.md` (visibility: hidden). The core insight — MCP servers are plumbing, plumbing has weak unit economics as a standalone product, sell the corpora/pipeline at the endpoint instead — is publishable as a generic teaching pattern *if* stripped of personal commercialisation framing and the kitchen-assistant worked example reshaped third-person. Decision deferred: keep private for now; revisit if (a) the insight ages well and (b) personal commercialisation framing has resolved enough to share.
+- Output: (future) `content/patterns/mcp-commercialisation-trap.md` — generic pattern with anonymised or alternative worked examples
+- Done when: public-safe version exists OR decision made to keep permanently private
 
 ---
 
