@@ -1,6 +1,6 @@
-# CLAUDE.md — Teaching Portfolio (working directory)
+# CLAUDE.md — content-core (schema + taxonomy library)
 
-> **Note:** this directory will be renamed to `content-core/` during Phase 0 of execution. It is the **shared infrastructure** of a three-repo architecture. Two **consumer sites** (`growth`, `labs`) will be created as separate repos that consume this one as a git submodule.
+> **Renamed to `content-core/` on 2026-08-02** (Phase 0 of the locked architecture). This is the **shared infrastructure**: schema, taxonomy, redaction rules, aggregator. Content lives in the consumer surfaces (`growth`, `lobang-scout-content`), never here.
 
 ---
 
