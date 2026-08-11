@@ -192,7 +192,7 @@ Responsive by default; workspace standard.
 
 ### Performance
 
-`/perf-audit` baseline applied to growth (public). Labs not gated on perf budgets.
+`/perf` baseline applied to growth (public). Labs not gated on perf budgets.
 
 ### SEO
 
